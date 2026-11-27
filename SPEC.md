@@ -1,0 +1,69 @@
+# TECHNICAL SPECIFICATION: ProVu (MVP v0.1)
+
+## Architecture Overview
+- **Target OS:** macOS 13.0+ (Ventura, Sonoma, Sequoia)
+- **Architectures:** Universal Binary (Apple Silicon M1-M4 & Intel x86_64)
+- **Language / Framework:** Swift 6 / SwiftUI / AppKit
+- **Audio Capture Engine:** Apple CoreAudio HAL + AVAudioEngine
+- **DSP Engine:** Accelerate Framework (vDSP) for real-time RMS, ballistics, and inter-sample peak calculation.
+
+---
+
+## Functional Components
+
+### 1. Audio Ingestion (`AudioCaptureService.swift`)
+- Enumerates available CoreAudio input devices (USB mics, built-in mics, audio interfaces).
+- Attaches an `AVAudioEngine` input tap at native hardware sample rate (44.1 kHz / 48 kHz, 32-bit float).
+- Sub-millisecond buffer processing (256 or 512 frames) with zero audio output / pass-through (monitoring only, no feedback loops).
+
+### 2. Ballistic & DSP Engine (`BallisticsEngine.swift`)
+- **Analog VU Filter:** Implements an asymmetric 2nd-order IIR filter matching ANSI C16.5:
+  - 300ms integration time to reach 99% of steady-state value on a 1 kHz tone.
+  - ~1.0% to 1.5% needle overshoot.
+  - Symmetrical 300ms decay time.
+- **Reference Calibration:**
+  - Default: `0 VU = -18 dBFS`
+  - User selectable: `-14 dBFS` (hot / commercial) or `-20 dBFS` (SMPTE broadcast standard).
+- **True-Peak Detection (`dBTP`):**
+  - 4x oversampling filter (polyphase FIR via `vDSP`) to detect inter-sample analog peaks.
+  - Red LED indicator illuminates when True-Peak exceeds `-1.0 dBTP`.
+- **LUFS Calculation:**
+  - K-weighting pre-filter (high-shelf + high-pass) per ITU-R BS.1770-4.
+  - Short-Term (3-second window) and Integrated loudness calculation.
+
+### 3. User Interface & Menu Bar (`ProVuApp.swift` & `VUMeterView.swift`)
+- **Status Item (Menu Bar):**
+  - Displays compact micro-meter (mini analog needle or responsive dual-LED indicator) in the macOS top menu bar.
+  - Clicking opens a popover with the full-sized vintage VU meter face.
+- **Detachable Floating Mini-Window:**
+  - Option to pop out the meter into a tiny, borderless, always-on-top window.
+  - Adjustable opacity (50% to 100%) so creators can see through it while recording.
+- **Skeuomorphic Meter Face:**
+  - Authentic buff-colored dial face, vintage typography, arc scale from `-20` to `+3 VU`.
+  - Realistic needle animation with spring physics matching the 300ms ballistic time constant.
+
+---
+
+## Build & Project Structure
+```
+ProVu/
+  README.md
+  SPEC.md
+  MARKETING_PLAN.md
+  Package.swift
+  Sources/
+    ProVu/
+      App/
+        ProVuApp.swift
+        AppDelegate.swift
+      Audio/
+        AudioCaptureService.swift
+        BallisticsEngine.swift
+        TruePeakDetector.swift
+        LoudnessMeter.swift
+      UI/
+        VUMeterView.swift
+        NeedleArcView.swift
+        FloatingMeterWindow.swift
+        SettingsPopover.swift
+```
