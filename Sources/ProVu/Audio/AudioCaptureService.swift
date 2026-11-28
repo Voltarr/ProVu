@@ -45,7 +45,28 @@ public struct AudioInputDevice: Identifiable, Hashable {
 }
 
 /// Captures a selectable input device via AVAudioEngine (tap only — nothing is routed to output).
+
+public enum ChannelMode: String, CaseIterable, Identifiable {
+    case ch1 = "ch1"
+    case ch2 = "ch2"
+    case stereoSum = "stereo"
+    
+    public var id: String { rawValue }
+    public var label: String {
+        switch self {
+        case .ch1: return "Ch 1 (Mono)"
+        case .ch2: return "Ch 2 (Mono)"
+        case .stereoSum: return "Stereo (L+R)"
+        }
+    }
+}
+
 public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
+    @Published public var isMuted = false
+    @Published public var channelMode: ChannelMode = ChannelMode(rawValue: UserDefaults.standard.string(forKey: "ProVu.channelMode") ?? "") ?? .ch1 {
+        didSet { UserDefaults.standard.set(channelMode.rawValue, forKey: "ProVu.channelMode") }
+    }
+    @Published public private(set) var activeChannelCount: Int = 1
     public enum Status: Equatable { case idle, running, denied, failed(String) }
     public static let systemDefaultTag = ""      // picker tag meaning "follow system default"
     private static let deviceKey = "ProVu.inputDeviceUID"
@@ -130,18 +151,33 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
         loudness.setSampleRate(format.sampleRate)
         let engineRef = ballistics, loudRef = loudness, toneRef = tone
         input.removeTap(onBus: 0)
-        input.installTap(onBus: 0, bufferSize: 512, format: format) { buffer, _ in
+        DispatchQueue.main.async { [weak self] in self?.activeChannelCount = Int(format.channelCount) }
+        input.installTap(onBus: 0, bufferSize: 512, format: format) { [weak self] buffer, _ in
             if toneRef.isActive { return }               // calibration tone owns the meter
+            if self?.isMuted == true {
+                engineRef.reset()
+                loudRef.reset()
+                return
+            }
             guard let ch = buffer.floatChannelData else { return }
             let n = Int(buffer.frameLength)
             let chans = Int(buffer.format.channelCount)
             if chans == 1 {
                 engineRef.process(ch[0], count: n); loudRef.process(ch[0], count: n)
             } else {
-                var mono = [Float](repeating: 0, count: n)
-                let g = 1 / Float(chans)
-                for c in 0..<chans { let p = ch[c]; for i in 0..<n { mono[i] += p[i] * g } }
-                mono.withUnsafeBufferPointer { engineRef.process($0.baseAddress!, count: n); loudRef.process($0.baseAddress!, count: n) }
+                let mode = self?.channelMode ?? .ch1
+                switch mode {
+                case .ch1:
+                    engineRef.process(ch[0], count: n); loudRef.process(ch[0], count: n)
+                case .ch2:
+                    let src = chans > 1 ? ch[1] : ch[0]
+                    engineRef.process(src, count: n); loudRef.process(src, count: n)
+                case .stereoSum:
+                    var mono = [Float](repeating: 0, count: n)
+                    let g: Float = 0.5
+                    for c in 0..<min(2, chans) { let p = ch[c]; for i in 0..<n { mono[i] += p[i] * g } }
+                    mono.withUnsafeBufferPointer { engineRef.process($0.baseAddress!, count: n); loudRef.process($0.baseAddress!, count: n) }
+                }
             }
         }
         engine.prepare()

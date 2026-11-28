@@ -130,8 +130,8 @@ public struct VUMeterView: View {
                     Text("PEAK").font(.system(size: 7, weight: .bold, design: .serif)).foregroundColor(.black.opacity(0.6))
                 }
                 .position(x: geo.size.width - 22, y: 22)
-                Text(statusText).font(.system(size: 9, design: .monospaced)).foregroundColor(.black.opacity(0.55))
-                    .position(x: geo.size.width / 2, y: geo.size.height - 10)
+                Text(statusText).font(.system(size: 8.5, weight: .medium, design: .monospaced)).foregroundColor(.black.opacity(0.65))
+                    .position(x: geo.size.width / 2, y: geo.size.height * 0.76)
                 NeedleArcView(g: g, vu: vu)
             }
             .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -140,7 +140,7 @@ public struct VUMeterView: View {
 
     private var statusText: String {
         switch capture.status {
-        case .running: return "0 VU = \(capture.reference.label)"
+        case .running: return "\(capture.mode.label) · 0 VU = \(capture.reference.label)"
         case .idle: return capture.tone.isEnabled ? "test tone" : "stopped"
         case .denied: return capture.tone.isEnabled ? "test tone" : "microphone access denied"
         case .failed(let m): return m

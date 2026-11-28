@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 
 /// Calibration tone source. While enabled, a digitally generated sine replaces microphone
 /// samples feeding the ballistics engine, at the level that reads exactly 0 VU for the
@@ -11,10 +12,28 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
     }
 
     @Published public var isEnabled = false {
-        didSet { isEnabled ? startTimer() : stopTimer() }
+        didSet {
+            if isEnabled {
+                startTimer()
+                if playAudibleTone { startAudioOutput() }
+            } else {
+                stopTimer()
+                stopAudioOutput()
+            }
+        }
     }
     @Published public var frequency: Frequency = .hz400 {
         didSet { lock.lock(); freq = frequency.rawValue; lock.unlock() }
+    }
+    /// Audible output to speakers/interface (strictly defaults to false for hearing safety).
+    @Published public var playAudibleTone = false {
+        didSet {
+            if playAudibleTone && isEnabled {
+                startAudioOutput()
+            } else {
+                stopAudioOutput()
+            }
+        }
     }
 
     private let ballistics: BallisticsEngine
@@ -27,10 +46,16 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
     private var timer: DispatchSourceTimer?
     private let queue = DispatchQueue(label: "provu.tone", qos: .userInteractive)
 
+    private var outputEngine: AVAudioEngine?
+    private var sourceNode: AVAudioSourceNode?
+
     /// True while the tone owns the ballistics input (the mic tap should drop its samples).
     public var isActive: Bool { lock.lock(); defer { lock.unlock() }; return active }
 
-    public init(ballistics: BallisticsEngine, loudness: LoudnessEngine) { self.ballistics = ballistics; self.loudness = loudness }
+    public init(ballistics: BallisticsEngine, loudness: LoudnessEngine) {
+        self.ballistics = ballistics
+        self.loudness = loudness
+    }
 
     private func startTimer() {
         lock.lock(); active = true; phase = 0; lastTime = DispatchTime.now().uptimeNanoseconds; lock.unlock()
@@ -46,6 +71,52 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
         timer?.cancel(); timer = nil
         lock.lock(); active = false; lock.unlock()
         ballistics.reset(); loudness.reset()
+    }
+
+    private func startAudioOutput() {
+        stopAudioOutput()
+        let eng = AVAudioEngine()
+        let output = eng.outputNode
+        let format = output.outputFormat(forBus: 0)
+        let sampleRate = format.sampleRate > 0 ? format.sampleRate : 44100.0
+        
+        var outPhase = 0.0
+        let node = AVAudioSourceNode { [weak self] _, _, frameCount, audioBufferList -> OSStatus in
+            guard let self = self else { return noErr }
+            let abl = UnsafeMutableAudioBufferListPointer(audioBufferList)
+            self.lock.lock()
+            let currentFreq = self.freq
+            self.lock.unlock()
+            let amp = self.ballistics.referenceLinearValue * 2.0.squareRoot()
+            let inc = 2.0 * Double.pi * currentFreq / sampleRate
+            
+            for frame in 0..<Int(frameCount) {
+                let val = Float(amp * sin(outPhase))
+                outPhase += inc
+                if outPhase > 2.0 * .pi { outPhase -= 2.0 * .pi }
+                for buffer in abl {
+                    guard let ptr = buffer.mData?.assumingMemoryBound(to: Float.self) else { continue }
+                    ptr[frame] = val
+                }
+            }
+            return noErr
+        }
+        
+        eng.attach(node)
+        eng.connect(node, to: eng.mainMixerNode, format: format)
+        do {
+            try eng.start()
+            self.outputEngine = eng
+            self.sourceNode = node
+        } catch {
+            print("ToneGenerator: Failed to start audible output: \(error)")
+        }
+    }
+
+    private func stopAudioOutput() {
+        outputEngine?.stop()
+        outputEngine = nil
+        sourceNode = nil
     }
 
     /// Generates however many samples have elapsed in wall-clock time and feeds them in.

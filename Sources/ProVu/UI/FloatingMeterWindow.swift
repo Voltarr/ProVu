@@ -27,7 +27,13 @@ final class FloatingMeterWindow {
             p.contentAspectRatio = NSSize(width: VUMeterView.aspect, height: 1)
             p.contentView = NSHostingView(rootView: VUMeterView(capture: capture))
             p.setFrameAutosaveName("ProVuFloatingMeter")
-            p.center()
+            let onScreen = NSScreen.screens.contains { screen in
+                let visible = screen.visibleFrame
+                return visible.intersects(p.frame)
+            }
+            if !onScreen || p.frame.origin.x == 0 && p.frame.origin.y == 0 {
+                p.center()
+            }
             panel = p
         }
         panel?.orderFrontRegardless()

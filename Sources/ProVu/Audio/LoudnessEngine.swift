@@ -4,7 +4,7 @@ import Foundation
 public enum MeterMode: String, CaseIterable, Identifiable {
     case streaming, broadcast
     public var id: String { rawValue }
-    public var label: String { self == .streaming ? "Streaming / Zoom" : "Broadcast / Film" }
+    public var label: String { self == .streaming ? "Streaming / Zoom [-14]" : "Broadcast / Film [-24]" }
     /// 0 VU reference (dBFS RMS).
     public var reference: VUReference { self == .streaming ? .minus14 : .minus20 }
     /// Short-term loudness target marked on the LUFS bar.
