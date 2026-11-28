@@ -1,11 +1,12 @@
 version: "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
 options: "daf270b356d0593590b5aaa465f04842d96f73451bf0cb24e696fd5839449b7d"
-build_start_time: [1795825916, 775985000]
-build_end_time: [1795825946, 690720000]
+build_start_time: [1795827353, 347757000]
+build_end_time: [1795827354, 112069000]
 inputs:
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift": [1795825915, 112443626]
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift": [1795825915, 112190625]
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift": [1795825915, 113216087]
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift": [1795825915, 113425796]
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift": [1795825915, 111770916]
-  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift": [1795825915, 111518956]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift": [1795827352, 530379378]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift": [1795827352, 530220586]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift": [1795827352, 531292417]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift": [1795827352, 531443625]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift": [1795827352, 531071459]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift": [1795827352, 530004878]
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift": [1795827352, 529842587]

@@ -1,19 +1,90 @@
 import AVFoundation
 import CoreAudio
 
-/// Captures the default input device via AVAudioEngine (tap only — nothing is routed to output).
+/// A CoreAudio HAL device that exposes at least one input channel.
+public struct AudioInputDevice: Identifiable, Hashable {
+    public let deviceID: AudioDeviceID
+    public let uid: String
+    public let name: String
+    public var id: String { uid }
+
+    /// Enumerates all HAL devices with input channels (USB mics, built-in, interfaces).
+    public static func all() -> [AudioInputDevice] {
+        var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
+                                              mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+        var size: UInt32 = 0
+        guard AudioObjectGetPropertyDataSize(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size) == noErr else { return [] }
+        var ids = [AudioDeviceID](repeating: 0, count: Int(size) / MemoryLayout<AudioDeviceID>.size)
+        guard AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size, &ids) == noErr else { return [] }
+        return ids.compactMap { dev in
+            guard inputChannelCount(dev) > 0, let uid = string(dev, kAudioDevicePropertyDeviceUID),
+                  let name = string(dev, kAudioObjectPropertyName) else { return nil }
+            return AudioInputDevice(deviceID: dev, uid: uid, name: name)
+        }
+    }
+
+    private static func inputChannelCount(_ dev: AudioDeviceID) -> Int {
+        var addr = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyStreamConfiguration,
+                                              mScope: kAudioDevicePropertyScopeInput, mElement: kAudioObjectPropertyElementMain)
+        var size: UInt32 = 0
+        guard AudioObjectGetPropertyDataSize(dev, &addr, 0, nil, &size) == noErr, size > 0 else { return 0 }
+        let raw = UnsafeMutableRawPointer.allocate(byteCount: Int(size), alignment: MemoryLayout<AudioBufferList>.alignment)
+        defer { raw.deallocate() }
+        guard AudioObjectGetPropertyData(dev, &addr, 0, nil, &size, raw) == noErr else { return 0 }
+        let list = UnsafeMutableAudioBufferListPointer(raw.assumingMemoryBound(to: AudioBufferList.self))
+        return list.reduce(0) { $0 + Int($1.mNumberChannels) }
+    }
+
+    private static func string(_ dev: AudioObjectID, _ selector: AudioObjectPropertySelector) -> String? {
+        var addr = AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+        var cf: Unmanaged<CFString>?
+        var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+        guard AudioObjectGetPropertyData(dev, &addr, 0, nil, &size, &cf) == noErr, let s = cf else { return nil }
+        return s.takeRetainedValue() as String
+    }
+}
+
+/// Captures a selectable input device via AVAudioEngine (tap only — nothing is routed to output).
 public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
     public enum Status: Equatable { case idle, running, denied, failed(String) }
+    public static let systemDefaultTag = ""      // picker tag meaning "follow system default"
+    private static let deviceKey = "ProVu.inputDeviceUID"
 
     @Published public private(set) var status: Status = .idle
+    @Published public private(set) var devices: [AudioInputDevice] = []
     @Published public var reference: VUReference = .minus18 {
         didSet { ballistics.setReference(reference) }
     }
+    /// UID of the selected device, or `systemDefaultTag`.
+    @Published public var selectedDeviceUID: String = UserDefaults.standard.string(forKey: deviceKey) ?? "" {
+        didSet {
+            UserDefaults.standard.set(selectedDeviceUID, forKey: Self.deviceKey)
+            if oldValue != selectedDeviceUID, status == .running { restart() }
+        }
+    }
 
     public let ballistics = BallisticsEngine()
-    private let engine = AVAudioEngine()
+    public private(set) lazy var tone = ToneGeneratorService(ballistics: ballistics)
+    private var engine = AVAudioEngine()
+    private var listener: AudioObjectPropertyListenerBlock?
 
-    public init() {}
+    public init() {
+        refreshDevices()
+        var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
+                                              mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+        let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in self?.refreshDevices() }
+        listener = block
+        AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &addr, .main, block)
+    }
+
+    public func refreshDevices() {
+        let list = AudioInputDevice.all()
+        DispatchQueue.main.async { [self] in
+            devices = list
+            // A vanished device falls back to system default for this session (preference is kept).
+            if status == .running, !selectedDeviceUID.isEmpty, !list.contains(where: { $0.uid == selectedDeviceUID }) { restart() }
+        }
+    }
 
     public func start() {
         guard status != .running else { return }
@@ -30,34 +101,41 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
     public func stop() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
-        ballistics.reset()
+        if !tone.isActive { ballistics.reset() }
         status = .idle
     }
 
+    private func restart() { stop(); engine = AVAudioEngine(); startEngine() }
+
     private func startEngine() {
-        let input = engine.inputNode              // default input device
-        let format = input.outputFormat(forBus: 0) // native hardware format
+        let input = engine.inputNode
+        if let dev = devices.first(where: { $0.uid == selectedDeviceUID }), let au = input.audioUnit {
+            var id = dev.deviceID
+            let err = AudioUnitSetProperty(au, kAudioOutputUnitProperty_CurrentDevice, kAudioUnitScope_Global, 0, &id,
+                                           UInt32(MemoryLayout<AudioDeviceID>.size))
+            if err != noErr { status = .failed("Could not select \(dev.name) (\(err))"); return }
+        }
+        let format = input.outputFormat(forBus: 0)
         guard format.sampleRate > 0, format.channelCount > 0 else {
             status = .failed("No input device available"); return
         }
         ballistics.setSampleRate(format.sampleRate)
-        let engineRef = ballistics
+        let engineRef = ballistics, toneRef = tone
         input.removeTap(onBus: 0)
         input.installTap(onBus: 0, bufferSize: 512, format: format) { buffer, _ in
+            if toneRef.isActive { return }               // calibration tone owns the meter
             guard let ch = buffer.floatChannelData else { return }
             let n = Int(buffer.frameLength)
             let chans = Int(buffer.format.channelCount)
             if chans == 1 {
                 engineRef.process(ch[0], count: n)
             } else {
-                // Mix to mono for metering.
                 var mono = [Float](repeating: 0, count: n)
                 let g = 1 / Float(chans)
                 for c in 0..<chans { let p = ch[c]; for i in 0..<n { mono[i] += p[i] * g } }
                 mono.withUnsafeBufferPointer { engineRef.process($0.baseAddress!, count: n) }
             }
         }
-        // Meter only: never connect inputNode to the output mixer (no feedback loop).
         engine.prepare()
         do { try engine.start(); status = .running }
         catch { status = .failed(error.localizedDescription) }

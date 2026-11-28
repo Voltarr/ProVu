@@ -46,6 +46,9 @@ public final class BallisticsEngine: @unchecked Sendable {
         lock.lock(); y = 0; v = 0; published = Self.floorVU; lock.unlock()
     }
 
+    public var sampleRateValue: Double { lock.lock(); defer { lock.unlock() }; return sampleRate }
+    public var referenceLinearValue: Double { lock.lock(); defer { lock.unlock() }; return referenceLinear }
+
     /// Current needle position in VU (dB relative to the selected 0 VU reference).
     public var currentVU: Double { lock.lock(); defer { lock.unlock() }; return published }
 

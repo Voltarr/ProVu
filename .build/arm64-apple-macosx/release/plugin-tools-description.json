@@ -40,6 +40,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift"
         },
         {
@@ -63,6 +67,7 @@
         "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ProVuApp.swift.o",
         "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AudioCaptureService.swift.o",
         "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ToneGeneratorService.swift.o",
         "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o",
         "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/VUMeterView.swift.o"
       ],
@@ -117,6 +122,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ToneGeneratorService.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o"
         },
         {
@@ -134,6 +143,7 @@
         "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift",
         "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift",
         "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift",
         "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift",
         "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift"
       ],
@@ -159,6 +169,7 @@
       "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift",
       "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift",
       "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift",
       "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift",
       "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift",
       "-I",
@@ -236,6 +247,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift"
         },
         {
@@ -271,6 +286,10 @@
         {
           "kind" : "file",
           "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ProVuApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ToneGeneratorService.swift.o"
         },
         {
           "kind" : "file",

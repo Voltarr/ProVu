@@ -21,6 +21,11 @@ struct ProVuApp: App {
                 Picker("0 VU =", selection: Binding(get: { model.capture.reference }, set: { model.capture.reference = $0 })) {
                     ForEach(VUReference.allCases) { Text($0.label).tag($0) }
                 }.pickerStyle(.segmented)
+                Picker("Input", selection: Binding(get: { model.capture.selectedDeviceUID }, set: { model.capture.selectedDeviceUID = $0 })) {
+                    Text("System Default").tag(AudioCaptureService.systemDefaultTag)
+                    ForEach(model.capture.devices) { Text($0.name).tag($0.uid) }
+                }
+                ToneRow(tone: model.capture.tone)
                 Toggle("Floating always-on-top meter", isOn: $model.floatingOn)
                 HStack { Text("Opacity"); Slider(value: $model.opacity, in: 0.5...1) }
                 Button("Quit ProVu") { NSApplication.shared.terminate(nil) }
@@ -28,5 +33,18 @@ struct ProVuApp: App {
             .padding(12)
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+struct ToneRow: View {
+    @ObservedObject var tone: ToneGeneratorService
+    var body: some View {
+        HStack {
+            Toggle("Test Tone: \(tone.frequency.label)", isOn: $tone.isEnabled)
+            Spacer()
+            Picker("", selection: $tone.frequency) {
+                ForEach(ToneGeneratorService.Frequency.allCases) { Text($0.label).tag($0) }
+            }.pickerStyle(.menu).labelsHidden().fixedSize()
+        }
     }
 }
