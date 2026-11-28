@@ -6,6 +6,22 @@
 
 ---
 
+
+## Key Features (v0.1.1)
+
+- **Universal 2 Binary:** Native high-performance execution on both Apple Silicon (M1–M4) and Intel-based Macs (Core i5/i7/i9).
+- **Analog Ballistic VU Movement:** Standardized 300 ms rise/fall integration time calibrated to 0 VU.
+- **ITU-R BS.1770 Loudness Monitoring:** Integrated true-peak detection and short-term LUFS metering.
+- **Calibrated Monitoring Modes:**
+  - **Streaming / Zoom [-14]:** 0 VU = -14 dBFS RMS, target -14 LUFS.
+  - **Broadcast / Film [-24]:** 0 VU = -20 dBFS RMS, target -24 LUFS.
+- **Smart Channel Selection:**
+  - For multi-channel interfaces (Focusrite, Apollo, MOTU): select `Ch 1 (Mono)` [default unity gain], `Ch 2 (Mono)`, or `Stereo (L+R)`.
+  - Single-channel mics (webcams, USB mics) auto-detect and meter 1:1.
+- **Audible Reference Tone Generator:** Built-in 400 Hz and 1 kHz precision sine wave for meter self-test, with optional speaker/output routing (strictly muted by default for safety).
+- **Instant Stream Mute:** One-click mute in the menu bar to pause metering and release the macOS microphone privacy indicator.
+- **Floating Always-On-Top Panel:** Resizable, draggable borderless meter panel with adjustable opacity that stays above your DAW, editor, or browser.
+
 ## The Problem
 
 Modern screencasters and desktop creators rely on uncalibrated consumer software green-bars (in Screen Studio, Loom, Zoom, QuickTime, and macOS System Settings). 

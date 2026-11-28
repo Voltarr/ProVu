@@ -97,10 +97,16 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
 
     public init() {
         ballistics.setReference(mode.reference)
-        refreshDevices()
+        if AVCaptureDevice.authorizationStatus(for: .audio) == .authorized {
+            refreshDevices()
+        }
         var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
                                               mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
-        let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in self?.refreshDevices() }
+        let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
+            if AVCaptureDevice.authorizationStatus(for: .audio) == .authorized {
+                self?.refreshDevices()
+            }
+        }
         listener = block
         AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &addr, .main, block)
     }
@@ -117,12 +123,24 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
     public func start() {
         guard status != .running else { return }
         switch AVCaptureDevice.authorizationStatus(for: .audio) {
-        case .authorized: startEngine()
+        case .authorized:
+            refreshDevices()
+            startEngine()
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .audio) { [weak self] ok in
-                DispatchQueue.main.async { ok ? self?.startEngine() : (self?.status = .denied) }
+                DispatchQueue.main.async {
+                    if ok {
+                        self?.refreshDevices()
+                        self?.startEngine()
+                    } else {
+                        self?.status = .denied
+                    }
+                }
             }
-        default: status = .denied
+        case .denied, .restricted:
+            status = .denied
+        @unknown default:
+            status = .denied
         }
     }
 
