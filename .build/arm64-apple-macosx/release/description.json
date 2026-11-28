@@ -1,0 +1,297 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.ProVu-arm64-apple-macosx16.0-release.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/sources",
+      "importPath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ProVu",
+      "moduleOutputPath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/Modules/ProVu.swiftmodule",
+      "objects" : [
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AppDelegate.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ProVuApp.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AudioCaptureService.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/VUMeterView.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-O",
+        "-j16",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ProVu_main",
+        "-swift-version",
+        "5",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "provu"
+      ],
+      "outputFileMapPath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ProVuApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AudioCaptureService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/VUMeterView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/Modules/ProVu.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift",
+        "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift"
+      ],
+      "tempsPath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "ProVu" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "ProVu",
+      "-package-name",
+      "provu",
+      "-whole-module-optimization",
+      "-num-threads",
+      "16",
+      "-c",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift",
+      "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift",
+      "-I",
+      "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-O",
+      "-j16",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ProVu_main",
+      "-swift-version",
+      "5",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "provu",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "ProVu" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/sources"
+    },
+    "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/AudioCaptureService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ProVuApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/VUMeterView.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.product/Objects.LinkFileList"
+    },
+    "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}
