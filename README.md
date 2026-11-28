@@ -1,5 +1,7 @@
 # ProVu — Calibrated Analog VU Meter Companion for macOS Creators
 
+[![Purchase ProVu](https://img.shields.io/badge/Instant%20Download-Stripe%20%2419-blue?style=for-the-badge&logo=stripe)](https://buy.stripe.com/fZu3cnfUF3Wl7lCfw85os01)
+
 > **Studio-grade analog ballistic VU metering & broadcast loudness monitoring right on your macOS menu bar. Designed for Screen Studio, Loom, OBS, and podcast creators.**
 
 ---

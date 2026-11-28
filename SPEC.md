@@ -91,3 +91,17 @@ ProVu/
   - Audio Interfaces (e.g. Focusrite, Universal Audio)
   - Built-in microphones and virtual loopbacks (BlackHole)
 - Hot-swaps the active input device without restarting the app.
+
+
+---
+
+## Future Roadmap: ProVu Studio Tier (Multichannel & 5.1 Surround)
+
+### 1. Multichannel CoreAudio Monitoring (JRiver, DAWs, & Post-Production)
+- **Stereo Dual-Movement View:** Left / Right dual-needle side-by-side or concentric movements.
+- **5.1 Cinema Surround Bridge:** 6 discrete calibrated ballistic movements:
+  - Left (L), Center (C), Right (R)
+  - Low-Frequency Effects (LFE / Sub)
+  - Left Surround (Ls), Right Surround (Rs)
+- **Compatibility:** Direct CoreAudio monitoring for **JRiver Media Center**, BlackHole multichannel loopbacks, and CoreAudio audio interfaces (Focusrite, MOTU, Apollo).
+- **Target Commercial Tier:** ProVu Studio ( one-time).

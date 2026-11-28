@@ -1,6 +1,6 @@
 # MARKETING PLAN: ProVu by Voltarr Labs
 **Goal:** Establish ProVu as the standard floating desktop audio meter for Mac creators and screencasters.  
-**Target Pricing:** $19.00 One-Time (Stripe / Gumroad / Mac App Store)  
+**Target Pricing:** $19.00 One-Time (https://buy.stripe.com/fZu3cnfUF3Wl7lCfw85os01)  
 **Target Audience:** YouTubers, Loom/Screen Studio power users, course creators, and podcasters.
 
 ---
