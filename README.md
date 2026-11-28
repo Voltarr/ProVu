@@ -32,6 +32,23 @@ ProVu is a lightweight, native macOS menu-bar and floating desktop companion pro
 
 ---
 
+
+---
+
+## Pro-Audio Standards & Calibration Math
+
+ProVu is calibrated to authentic **broadcast engineering standards**, bridging the digital-to-analog domain:
+
+### Key Standards & Mathematical Reference:
+- **0 VU = +4 dBu = 1.228 V RMS:** Standard VU meters in professional broadcast consoles and tape machines are calibrated so that a `0 VU` reading corresponds to a `+4 dBu` nominal line level.
+- **The 0 dBu Reference:** `0 dBu` is defined as the voltage required to dissipate 1 milliwatt of power across a 600-ohm load, which equals **0.7746 V RMS** (`sqrt(0.001 W * 600 Ω)`).
+- **Calculating +4 dBu:** `0.7746 * 10^(4/20) = 1.228 V RMS` (commonly referenced as 1.23 V RMS).
+- **Consumer Comparison:** Consumer gear operates at `-10 dBV`, which equals **0.316 V RMS** (referenced to 1 V RMS rather than 0.775 V RMS).
+
+### Important Physical Caveats:
+- **Steady-State Sine vs. Speech:** The `1.228 V RMS` equivalence strictly applies to a steady-state sine wave (400 Hz SMPTE tone or 1 kHz tone). Because real mechanical and modeled VU meters have an **ANSI C16.5 300 ms integration time**, complex dynamic signals (like human speech or percussive music) exhibit much higher instantaneous peak voltages (typically 8–14 dB higher) when the meter averages around `0 VU`.
+- **v0.2 Built-in Tone Generator:** ProVu includes an internal reference 400 Hz test tone generator so you can visually prove needle calibration at `0 VU = -18 dBFS`.
+
 ## Creator Background & Pedigree
 
 Created by **Derek Casari (@Voltarr / Voltarr Labs)**, veteran broadcast systems engineer with 20 years at **20th Century Fox** and 30+ years in broadcast, recording, TV, and motion picture audio production.

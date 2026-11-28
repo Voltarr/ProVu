@@ -67,3 +67,27 @@ ProVu/
         FloatingMeterWindow.swift
         SettingsPopover.swift
 ```
+
+
+---
+
+## v0.2 Enhancements & Calibration Reference (Broadcast Engineering Spec)
+
+### 1. Built-in Reference Test Tone Generator (`ToneGeneratorService.swift`)
+- **Frequency:** 400 Hz (SMPTE / NAB broadcast calibration standard; secondary switch for 1 kHz).
+- **Calibrated Line-Level Equivalents:**
+  - **`0 VU = +4 dBu = 1.228 V RMS`** (Standard pro-audio line level across 600 Ω).
+  - `0 dBu` = 0.7746 V RMS (`sqrt(0.001 W * 600 Ω)`).
+  - `+4 dBu` = `0.7746 * 10^(4/20) = 1.228 V RMS`.
+  - Consumer reference: `-10 dBV = 0.316 V RMS` (1 V RMS ref).
+- **Tone Output & Calibration Loopback:**
+  - Allows injecting a calibrated digital test tone directly into the ballistics engine to visually prove needle steady-state alignment at `0 VU`.
+  - User can toggle tone ON/OFF to verify system alignment.
+
+### 2. CoreAudio Input Device Selector (`AudioCaptureService.swift` v0.2)
+- Enumerates all available hardware input devices via CoreAudio HAL (`AudioObjectGetPropertyData`).
+- Populates an interactive device picker in the MenuBar popup:
+  - USB Mics (e.g. Logitech, Shure, Rode)
+  - Audio Interfaces (e.g. Focusrite, Universal Audio)
+  - Built-in microphones and virtual loopbacks (BlackHole)
+- Hot-swaps the active input device without restarting the app.
