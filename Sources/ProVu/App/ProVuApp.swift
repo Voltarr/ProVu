@@ -18,9 +18,11 @@ struct ProVuApp: App {
         MenuBarExtra("ProVu", systemImage: "gauge.medium") {
             VStack(spacing: 10) {
                 VUMeterView(capture: model.capture).frame(width: 300)
-                Picker("0 VU =", selection: Binding(get: { model.capture.reference }, set: { model.capture.reference = $0 })) {
-                    ForEach(VUReference.allCases) { Text($0.label).tag($0) }
+                Picker("Mode", selection: Binding(get: { model.capture.mode }, set: { model.capture.mode = $0 })) {
+                    ForEach(MeterMode.allCases) { Text($0.label).tag($0) }
                 }.pickerStyle(.segmented)
+                Text("0 VU = \(model.capture.mode.reference.label) · target \(Int(model.capture.mode.targetLUFS)) LUFS")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("Input", selection: Binding(get: { model.capture.selectedDeviceUID }, set: { model.capture.selectedDeviceUID = $0 })) {
                     Text("System Default").tag(AudioCaptureService.systemDefaultTag)
                     ForEach(model.capture.devices) { Text($0.name).tag($0.uid) }

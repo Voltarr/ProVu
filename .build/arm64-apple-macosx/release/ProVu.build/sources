@@ -2,6 +2,8 @@
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/App/ProVuApp.swift
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/AudioCaptureService.swift
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/BallisticsEngine.swift
+/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/LoudnessEngine.swift
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/FloatingMeterWindow.swift
+/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/LUFSBarView.swift
 /Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift

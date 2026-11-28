@@ -24,6 +24,11 @@
     "swiftmodule": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine~partial.swiftmodule",
     "swift-dependencies": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/BallisticsEngine.swiftdeps"
   },
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/LoudnessEngine.swift": {
+    "object": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LoudnessEngine.swift.o",
+    "swiftmodule": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LoudnessEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LoudnessEngine.swiftdeps"
+  },
   "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/Audio/ToneGeneratorService.swift": {
     "object": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ToneGeneratorService.swift.o",
     "swiftmodule": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/ToneGeneratorService~partial.swiftmodule",
@@ -33,6 +38,11 @@
     "object": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swift.o",
     "swiftmodule": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow~partial.swiftmodule",
     "swift-dependencies": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/FloatingMeterWindow.swiftdeps"
+  },
+  "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/LUFSBarView.swift": {
+    "object": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LUFSBarView.swift.o",
+    "swiftmodule": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LUFSBarView~partial.swiftmodule",
+    "swift-dependencies": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/LUFSBarView.swiftdeps"
   },
   "/Users/openclaw/Documents/GitHub/ProVu/Sources/ProVu/UI/VUMeterView.swift": {
     "object": "/Users/openclaw/Documents/GitHub/ProVu/.build/arm64-apple-macosx/release/ProVu.build/VUMeterView.swift.o",

@@ -14,7 +14,7 @@ final class FloatingMeterWindow {
 
     func show() {
         if panel == nil {
-            let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 320, height: 200),
+            let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 320, height: 320 / VUMeterView.aspect),
                             styleMask: [.borderless, .nonactivatingPanel, .resizable],
                             backing: .buffered, defer: false)
             p.level = .floating
@@ -24,7 +24,7 @@ final class FloatingMeterWindow {
             p.backgroundColor = .clear
             p.hasShadow = true
             p.hidesOnDeactivate = false
-            p.contentAspectRatio = NSSize(width: 1.6, height: 1)
+            p.contentAspectRatio = NSSize(width: VUMeterView.aspect, height: 1)
             p.contentView = NSHostingView(rootView: VUMeterView(capture: capture))
             p.setFrameAutosaveName("ProVuFloatingMeter")
             p.center()

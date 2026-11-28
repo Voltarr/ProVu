@@ -52,9 +52,14 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
 
     @Published public private(set) var status: Status = .idle
     @Published public private(set) var devices: [AudioInputDevice] = []
-    @Published public var reference: VUReference = .minus18 {
-        didSet { ballistics.setReference(reference) }
+    /// Metering mode: sets the 0 VU reference and the LUFS target.
+    @Published public var mode: MeterMode = MeterMode(rawValue: UserDefaults.standard.string(forKey: "ProVu.mode") ?? "") ?? .streaming {
+        didSet {
+            UserDefaults.standard.set(mode.rawValue, forKey: "ProVu.mode")
+            ballistics.setReference(mode.reference)
+        }
     }
+    public var reference: VUReference { mode.reference }
     /// UID of the selected device, or `systemDefaultTag`.
     @Published public var selectedDeviceUID: String = UserDefaults.standard.string(forKey: deviceKey) ?? "" {
         didSet {
@@ -64,11 +69,13 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
     }
 
     public let ballistics = BallisticsEngine()
-    public private(set) lazy var tone = ToneGeneratorService(ballistics: ballistics)
+    public let loudness = LoudnessEngine()
+    public private(set) lazy var tone = ToneGeneratorService(ballistics: ballistics, loudness: loudness)
     private var engine = AVAudioEngine()
     private var listener: AudioObjectPropertyListenerBlock?
 
     public init() {
+        ballistics.setReference(mode.reference)
         refreshDevices()
         var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
                                               mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
@@ -101,7 +108,7 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
     public func stop() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
-        if !tone.isActive { ballistics.reset() }
+        if !tone.isActive { ballistics.reset(); loudness.reset() }
         status = .idle
     }
 
@@ -120,7 +127,8 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
             status = .failed("No input device available"); return
         }
         ballistics.setSampleRate(format.sampleRate)
-        let engineRef = ballistics, toneRef = tone
+        loudness.setSampleRate(format.sampleRate)
+        let engineRef = ballistics, loudRef = loudness, toneRef = tone
         input.removeTap(onBus: 0)
         input.installTap(onBus: 0, bufferSize: 512, format: format) { buffer, _ in
             if toneRef.isActive { return }               // calibration tone owns the meter
@@ -128,12 +136,12 @@ public final class AudioCaptureService: ObservableObject, @unchecked Sendable {
             let n = Int(buffer.frameLength)
             let chans = Int(buffer.format.channelCount)
             if chans == 1 {
-                engineRef.process(ch[0], count: n)
+                engineRef.process(ch[0], count: n); loudRef.process(ch[0], count: n)
             } else {
                 var mono = [Float](repeating: 0, count: n)
                 let g = 1 / Float(chans)
                 for c in 0..<chans { let p = ch[c]; for i in 0..<n { mono[i] += p[i] * g } }
-                mono.withUnsafeBufferPointer { engineRef.process($0.baseAddress!, count: n) }
+                mono.withUnsafeBufferPointer { engineRef.process($0.baseAddress!, count: n); loudRef.process($0.baseAddress!, count: n) }
             }
         }
         engine.prepare()

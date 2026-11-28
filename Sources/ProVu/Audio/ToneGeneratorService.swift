@@ -18,6 +18,7 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
     }
 
     private let ballistics: BallisticsEngine
+    private let loudness: LoudnessEngine
     private let lock = NSLock()
     private var freq = 400.0
     private var phase = 0.0
@@ -29,11 +30,11 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
     /// True while the tone owns the ballistics input (the mic tap should drop its samples).
     public var isActive: Bool { lock.lock(); defer { lock.unlock() }; return active }
 
-    public init(ballistics: BallisticsEngine) { self.ballistics = ballistics }
+    public init(ballistics: BallisticsEngine, loudness: LoudnessEngine) { self.ballistics = ballistics; self.loudness = loudness }
 
     private func startTimer() {
         lock.lock(); active = true; phase = 0; lastTime = DispatchTime.now().uptimeNanoseconds; lock.unlock()
-        ballistics.reset()
+        ballistics.reset(); loudness.reset()
         let t = DispatchSource.makeTimerSource(queue: queue)
         t.schedule(deadline: .now(), repeating: .milliseconds(5), leeway: .milliseconds(1))
         t.setEventHandler { [weak self] in self?.pump() }
@@ -44,7 +45,7 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
     private func stopTimer() {
         timer?.cancel(); timer = nil
         lock.lock(); active = false; lock.unlock()
-        ballistics.reset()
+        ballistics.reset(); loudness.reset()
     }
 
     /// Generates however many samples have elapsed in wall-clock time and feeds them in.
@@ -62,6 +63,6 @@ public final class ToneGeneratorService: ObservableObject, @unchecked Sendable {
         for i in 0..<n { buf[i] = Float(amp * sin(p)); p += inc; if p > 2 * .pi { p -= 2 * .pi } }
         phase = p
         lock.unlock()
-        buf.withUnsafeBufferPointer { ballistics.process($0.baseAddress!, count: n) }
+        buf.withUnsafeBufferPointer { ballistics.process($0.baseAddress!, count: n); loudness.process($0.baseAddress!, count: n) }
     }
 }

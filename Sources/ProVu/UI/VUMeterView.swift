@@ -86,39 +86,63 @@ public struct VUMeterView: View {
     @ObservedObject var capture: AudioCaptureService
     public init(capture: AudioCaptureService) { self.capture = capture }
 
+    /// Dial (1.6:1) + gap + LUFS bar, expressed as fractions of the overall width.
+    static let dialAspect = 1.6, barFraction = 0.15, gapFraction = 0.02
+    public static let aspect = 1.0 / (1.0 / dialAspect + barFraction + gapFraction)
+
     private let buff = LinearGradient(colors: [Color(red: 0.96, green: 0.90, blue: 0.70), Color(red: 0.90, green: 0.80, blue: 0.54)],
                                       startPoint: .top, endPoint: .bottom)
 
     public var body: some View {
         TimelineView(.animation) { _ in
             let vu = capture.ballistics.currentVU
+            let loud = capture.loudness.snapshot
             GeometryReader { geo in
-                let g = NeedleArcGeometry(size: geo.size)
-                ZStack {
-                    RoundedRectangle(cornerRadius: 10).fill(buff)
-                    RoundedRectangle(cornerRadius: 10).strokeBorder(Color.black.opacity(0.6), lineWidth: 3)
-                    ScaleView(g: g)
-                    Text("VU").font(.system(size: geo.size.height * 0.16, weight: .bold, design: .serif))
-                        .foregroundColor(Color(red: 0.12, green: 0.09, blue: 0.06))
-                        .position(x: geo.size.width / 2, y: geo.size.height * 0.62)
-                    Circle().fill(vu > 0 ? Color.red : Color.red.opacity(0.18)) // PEAK lamp (VU-based placeholder; true-peak is post-MVP)
-                        .frame(width: 10, height: 10).position(x: geo.size.width - 20, y: 18)
-                    Text(statusText).font(.system(size: 9, design: .monospaced)).foregroundColor(.black.opacity(0.55))
-                        .position(x: geo.size.width / 2, y: geo.size.height - 10)
-                    NeedleArcView(g: g, vu: vu)
+                let w = geo.size.width
+                VStack(spacing: w * Self.gapFraction) {
+                    dial(vu: vu, lamp: loud.peakLamp)
+                        .frame(width: w, height: w / Self.dialAspect)
+                    LUFSBarView(snapshot: loud, mode: capture.mode)
+                        .frame(width: w, height: w * Self.barFraction)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
             }
         }
-        .aspectRatio(1.6, contentMode: .fit)
-        .frame(minWidth: 200, minHeight: 125)
+        .aspectRatio(Self.aspect, contentMode: .fit)
+        .frame(minWidth: 200)
+    }
+
+    private func dial(vu: Double, lamp: Bool) -> some View {
+        GeometryReader { geo in
+            let g = NeedleArcGeometry(size: geo.size)
+            ZStack {
+                RoundedRectangle(cornerRadius: 10).fill(buff)
+                RoundedRectangle(cornerRadius: 10).strokeBorder(Color.black.opacity(0.6), lineWidth: 3)
+                ScaleView(g: g)
+                Text("VU").font(.system(size: geo.size.height * 0.16, weight: .bold, design: .serif))
+                    .foregroundColor(Color(red: 0.12, green: 0.09, blue: 0.06))
+                    .position(x: geo.size.width / 2, y: geo.size.height * 0.62)
+                // PEAK lamp: lit when true-peak exceeds -1.0 dBTP
+                VStack(spacing: 2) {
+                    Circle().fill(lamp ? Color.red : Color.red.opacity(0.18))
+                        .overlay(Circle().stroke(Color.black.opacity(0.4), lineWidth: 0.5))
+                        .shadow(color: lamp ? .red : .clear, radius: 5)
+                        .frame(width: 11, height: 11)
+                    Text("PEAK").font(.system(size: 7, weight: .bold, design: .serif)).foregroundColor(.black.opacity(0.6))
+                }
+                .position(x: geo.size.width - 22, y: 22)
+                Text(statusText).font(.system(size: 9, design: .monospaced)).foregroundColor(.black.opacity(0.55))
+                    .position(x: geo.size.width / 2, y: geo.size.height - 10)
+                NeedleArcView(g: g, vu: vu)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
     }
 
     private var statusText: String {
         switch capture.status {
         case .running: return "0 VU = \(capture.reference.label)"
-        case .idle: return "stopped"
-        case .denied: return "microphone access denied"
+        case .idle: return capture.tone.isEnabled ? "test tone" : "stopped"
+        case .denied: return capture.tone.isEnabled ? "test tone" : "microphone access denied"
         case .failed(let m): return m
         }
     }
