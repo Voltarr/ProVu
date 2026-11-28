@@ -105,3 +105,21 @@ ProVu/
   - Left Surround (Ls), Right Surround (Rs)
 - **Compatibility:** Direct CoreAudio monitoring for **JRiver Media Center**, BlackHole multichannel loopbacks, and CoreAudio audio interfaces (Focusrite, MOTU, Apollo).
 - **Target Commercial Tier:** ProVu Studio ( one-time).
+
+---
+
+## v0.3 Architecture: Simultaneous Dual-Meter (Needle + Short-Term LUFS)
+
+### 1. Dual-Meter Visual Stack (`DualMeterContainerView.swift`)
+- **Top Element:** Authentic Analog VU Meter Dial
+  - 300 ms integration rise/fall (ANSI C16.5).
+  - Red **True-Peak LED** mounted at top-right near `+3 VU`, flashing on `-1.0 dBTP` inter-sample peaks (4x oversampled).
+- **Bottom Element:** Real-Time Short-Term LUFS Bar Graph (3-Second Sliding Window)
+  - Color-Coded Segments:
+    - `< -20 LUFS`: Cool Gray / Muted Blue (Too quiet for Zoom/streaming).
+    - `-20 to -13 LUFS`: Broadcast Green (The creator sweet spot).
+    - `> -12 LUFS`: Amber / Red (Over-compressed or approaching distortion).
+  - **Peak-Hold Floating Tick:** Retains maximum short-term loudness for 5–10 seconds for easy pre-stream soundcheck.
+- **Workflow Calibration Switch:**
+  - **Streaming / Zoom Mode:** `0 VU = -14 LUFS`
+  - **Broadcast / Film Mode:** `0 VU = -20 dBFS / -24 LUFS`

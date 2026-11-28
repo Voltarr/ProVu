@@ -51,6 +51,18 @@ ProVu is calibrated to authentic **broadcast engineering standards**, bridging t
 - **Steady-State Sine vs. Speech:** The `1.228 V RMS` equivalence strictly applies to a steady-state sine wave (400 Hz SMPTE tone or 1 kHz tone). Because real mechanical and modeled VU meters have an **ANSI C16.5 300 ms integration time**, complex dynamic signals (like human speech or percussive music) exhibit much higher instantaneous peak voltages (typically 8–14 dB higher) when the meter averages around `0 VU`.
 - **v0.2 Built-in Tone Generator:** ProVu includes an internal reference 400 Hz test tone generator so you can visually prove needle calibration at `0 VU = -18 dBFS`.
 
+### Three Steps to Set Dialogue with a VU Meter:
+1. **Calibrate Reference Tone:** Set your 0 VU reference to match your delivery standard (`-20 dBFS` for US broadcast/film, `-18 dBFS` for EBU/streaming, or `-14 LUFS` for streaming voice).
+2. **Adjust Mic/Clip Gain:** Speak normally and adjust input gain until typical conversational speech hovers naturally around **`0 VU`** (averaging between `-3 VU` and `+1 VU`). Avoid pinning the needle past `+2` to `+3 VU`.
+3. **Check Instantaneous Peaks & Loudness:** Watch the **`-1.0 dBTP` Peak LED** (to catch plosives and laughs) and the **Short-Term LUFS bar** below the needle to ensure your session hits delivery specs without clipping.
+
+### LUFS vs. LKFS (The Technical Truth):
+- **Identical Measurement Scale:** **LUFS** (Loudness Units relative to Full Scale, EBU R128) and **LKFS** (Loudness, K-weighted, relative to Full Scale, ITU-R BS.1770 / ATSC A/85) measure the exact same physical property. On both meters, **1 unit = 1 dB**.
+- **Equivalence:** A reading of `-14 LUFS` is mathematically identical to `-14 LKFS`.
+- Both apply standardized K-weighting curves to approximate human ear sensitivity and use smart gating so conversational pauses do not artificially drag down your integrated loudness reading.
+
+---
+
 ## Creator Background & Pedigree
 
 Created by **Derek Casari (@Voltarr / Voltarr Labs)**, veteran broadcast systems engineer with 20 years at **20th Century Fox** and 30+ years in broadcast, recording, TV, and motion picture audio production.
