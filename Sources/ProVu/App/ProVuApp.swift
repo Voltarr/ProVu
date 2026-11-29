@@ -1,5 +1,6 @@
 import SwiftUI
 import Cocoa
+import Combine
 
 @MainActor
 final class AppModel: ObservableObject {
@@ -18,7 +19,13 @@ final class AppModel: ObservableObject {
     
 
     
+    private var cancellables = Set<AnyCancellable>()
+
     init() {
+        capture.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
+        
         capture.start()
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
