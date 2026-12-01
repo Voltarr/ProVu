@@ -90,3 +90,20 @@ Created by **Derek Casari (@Voltarr / Voltarr Labs)**, veteran broadcast systems
 - **Target Audience:** Screencasters, video course creators, podcasters, YouTube developers, and audio engineers.
 - **Pricing:** $19.00 – $29.00 One-Time Purchase (Mac App Store / Gumroad / Stripe).
 - **License:** Commercial Proprietary (Voltarr Labs).
+
+---
+
+## The Engineering: Why Streaming is 6 dB to 10 dB Hotter
+
+| Platform / Standard | Target Loudness | Reference Level | Typical Headroom | Primary Playback Environment |
+| :--- | :--- | :--- | :--- | :--- |
+| **Streaming / Web** (YouTube, Spotify, Apple Podcasts) | **-14 LUFS** | 0 VU = -14 dBFS RMS | 1 dB true-peak margin | Mobile earbuds, laptops, noisy ambient environments |
+| **Broadcast / TV** (US CALM Act ATSC A/85, EBU R128) | **-24 LUFS** | 0 VU = -20 dBFS RMS | 10 dB to 14 dB | Living room television, home surround sound |
+| **Theatrical Film** (SMPTE RP155 / Film Sound) | **-20 to -24 LUFS** | 0 VU = -20 dBFS RMS | 20 dB dynamic headroom | Sound-treated cinemas, mastering dub stages |
+
+### Why Modern Podcasts Need -14 LUFS
+Traditional post-production engineers are accustomed to -24 LUFS television mixing. However, over 70% of podcasts and mobile video are consumed on **smartphones, laptops, and AirPods in noisy environments** (subways, streets, gyms). 
+
+Small mobile micro-speakers have limited dynamic range. If dialogue is mixed at -24 LUFS, listeners crank their phone volume to 100% and still struggle with speech intelligibility. Normalizing speech to **-14 LUFS** ensures crisp, effortless vocal presence above the ambient noise floor while preserving essential dynamic punch.
+
+ProVu's dual-mode switch lets you toggle between traditional cinematic/broadcast dynamics (-24) and streaming vocal reality (-14) with a single click.
